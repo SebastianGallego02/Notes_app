@@ -1,0 +1,5 @@
+
+export const jwtConstants = {
+    secret: 'THIS IS A TESTING VALUE FOR THE APP NOTES, FOR A REAL SITUATION THIS SHOULD BE DONE IN A DIFFERENT WAY.',
+  };
+  
