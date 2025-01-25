@@ -1,35 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import minecraftLogo from '../images/Minecraft_text.png';
-import logo from '../images/Gaselo notes.png'
 import TaskList from '../components/TaskList.jsx';
+import HomePage from '../stylesheets/HomePage.css'
 
 const Home = () => {
-  const [tasks, setTasks] = useState([]);
-  
-  const handleArchive = async (taskId) => {
-    try {
-      const res = await fetch(`https://api-ejemplo.com/tasks/${taskId}`, { archivado: true });
-      // Actualizar la lista de tasks después de archivar
-      const newTasks = tasks.filter((task) => task.id !== task.id);
-      setTasks(newTasks);
-      console.log('task archivado con éxito');
-    } catch (error) {
-      console.error('Error al archivar el task:', error);
-    }
-  };
- 
-  
+
+  const [archived, setarchived] = useState(true)
+
+  const handleArchived = () => {
+    setarchived(!archived)
+  }
   return ( 
   <div className="aplicacion">
-    <div className='logo-contenedor'>
-      <img 
-      className='logo'
-      src={logo} 
-      alt="Logo" />
-    </div>
     <div className='tareas-lista-principal'>
-      <h1>My Notes</h1>
-      <TaskList />
+      <TaskList/>
     </div>
   </div>
   );

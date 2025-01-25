@@ -2,4 +2,20 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: row;
+}
+
+.tareas-lista-principal{
+    margin: 50px 0 50px 0;
+}
+.logo-contenedor{
+    display: flex;
+    width: 100%;
+    height: 150px;
+}
+
+
+img{
+    width: 200px;
+    height: 150px;
 }

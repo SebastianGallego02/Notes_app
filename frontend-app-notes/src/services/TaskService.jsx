@@ -1,17 +1,13 @@
 import { useEffect, useState } from 'react';
 
-interface Task {
-  id: number;
-  description: string;
-  completed: boolean;
-  active: boolean;
-  archived: boolean;
-}
 
-const UserService = () => {
-  const [tasks, setTasks] = useState<Task[]>([]);
+export const TaskService = () => {
+
+  const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
+
+
 
   const fetchTasks = async () => {
     setLoading(true);
@@ -28,7 +24,7 @@ const UserService = () => {
     }
   };
 
- 
+
   const archiveTask = async (id) => {
     try {
       let archived = true;
@@ -89,7 +85,7 @@ const UserService = () => {
     }
   };
 
-  const addTask = async (task) => {
+  const addTask = async (task, selectedValue) => {
     if (task.description.trim()) {
       task.description = task.description.trim();
 
@@ -140,31 +136,31 @@ const UserService = () => {
     }
   };
 
-   const fetchData = async ()=>{
-      try{
-          const response = await fetch('http://localhost:3000/api/v1/tasks');
-          const jsonData = await response.json();
-          console.log(jsonData)
-          setTasks(jsonData)
-      }
-      catch(e){
-          console.log(e)
-      }
+ 
+  const fetchData = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/api/v1/tasks');
+      const jsonData = await response.json();
+      console.log(jsonData)
+      setTasks(jsonData)
+    }
+    catch (e) {
+      console.log(e)
+    }
   }
-  
-  useEffect(()=>{
-      fetchData()
-  }, [])
 
 
 
   return {
     tasks,
+    setTasks,
     loading,
     error,
     fetchTasks,
     archiveTask,
+    fetchData,
+    completeTask,
+    deleteTask,
+    addTask,
   };
 };
-
-export default UserService;

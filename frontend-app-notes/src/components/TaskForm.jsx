@@ -28,7 +28,7 @@ function TaskForm(props){
             <input 
                 className="task-input"
                 type="text"
-                placeholder="Write a new Note"
+                placeholder="Write a new note"
                 name="text"
                 onChange={handleChange}
             />

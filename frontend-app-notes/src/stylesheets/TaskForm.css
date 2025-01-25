@@ -27,3 +27,8 @@
     text-transform: capitalize;
     color: #fff;
 }
+.task-btn:hover{
+    transform: scale(1.1);
+    transition: linear 0.1s;
+    background-color: #012b11;
+}

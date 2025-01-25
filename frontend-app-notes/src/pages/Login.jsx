@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
+import '../stylesheets/Login.css';
+import { handleSubmitJson } from '../helpers/handleSubmitJson';
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
+  
   const [formData, setFormData] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
+    e.preventDefault();
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData(prevState => ({
+      ...prevState,
+      [name]: value
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -16,15 +25,11 @@ const Login = () => {
     setLoading(true);
 
     try {
-      /* Reemplaza con la URL de tu API de autenticación
-      const response = await axios.post('/api/auth/login', formData);
-      const { token } = response.data;
-
-      // Almacena el token en localStorage o en un estado global
-      localStorage.setItem('token', token);
-
-      // Redirige al usuario a una página protegida
-      window.location.href = '/dashboard';*/
+      const resultado = await handleSubmitJson(JSON.stringify(formData), 'auth/login');
+      if (resultado) {
+        localStorage.setItem('token', resultado.access_token);
+        setTimeout(() => { navigate('/') }, 2000);
+      }
     } catch (err) {
       setError('Usuario o contraseña incorrectos.');
     } finally {
@@ -33,50 +38,53 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="w-full max-w-md p-8 bg-white rounded shadow-md">
-        <h2 className="text-2xl font-bold text-center text-gray-800">Iniciar Sesión</h2>
-        {error && <div className="p-2 my-4 text-sm text-red-600 bg-red-100 rounded">{error}</div>}
-        <form onSubmit={handleSubmit} className="mt-4">
-          <div className="mb-4">
-            <label htmlFor="username" className="block text-sm font-medium text-gray-700">
-              Usuario
-            </label>
-            <input
-              type="text"
-              id="username"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 mt-1 text-gray-900 bg-gray-100 border rounded focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-          <div className="mb-6">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-              Contraseña
-            </label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 mt-1 text-gray-900 bg-gray-100 border rounded focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className={`w-full px-4 py-2 text-white bg-blue-500 rounded ${
-              loading ? 'bg-blue-300 cursor-not-allowed' : 'hover:bg-blue-600'
-            }`}
-          >
-            {loading ? 'Cargando...' : 'Ingresar'}
-          </button>
-        </form>
-      </div>
+    <div className="login-container">
+      <h2 className="login-title">Login</h2>
+
+      {error && <div className="error-message">{error}</div>}
+
+      <form className="login-form" onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="username" className="form-label">Username</label>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            value={formData.username}
+            onChange={handleChange}
+            required 
+            className="form-input"
+          />
+        </div>
+        
+        <div className="form-group">
+          <label htmlFor="password" className="form-label">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            value={formData.password}
+            onChange={handleChange}
+            required 
+            className="form-input"
+          />
+        </div>
+        
+        <button 
+          type="submit" 
+          disabled={loading}
+          className="submit-button"
+        >
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
+
+        <button 
+          type="button"
+          className="submit-button"
+        >
+          Register
+        </button>
+      </form>
     </div>
   );
 };

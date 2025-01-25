@@ -10,3 +10,37 @@
     align-items: center;
     justify-content: center;
 }
+
+.container-btns{
+    display: flex;
+    justify-content: space-evenly;
+    margin-bottom: 10px;
+}
+.btn-notes-archived{
+    display: inline-block; /* Ensure the button behaves like a block for layout */
+    margin: 0;
+    padding: 10px;
+    border: none;
+    background: #00471B;
+    color: #fff;
+    font: inherit;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    appearance: none; /* Removes platform-native styling */
+}
+
+.btn-notes-archived:hover{
+    display: inline-block; /* Ensure the button behaves like a block for layout */
+    margin: 0;
+    padding: 10px;
+    border: none;
+    background: #012b11;
+    color: #fff;
+    font: inherit;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: all 0.2s;
+}
