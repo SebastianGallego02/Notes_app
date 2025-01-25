@@ -77,9 +77,9 @@ function TaskList() {
             <div className="container-btns">
               <button className="btn-notes-archived" onClick={handleHideArchived}>My notes</button>
               <button className="btn-notes-archived" onClick={handleShowArchived}>My archived notes</button>
+            <div className="category-selector"><CategorySelector selectedValue={selectedValue} onChangeSelect={handleChange} /></div>
             </div>
             <TaskForm onSubmit={handleAddNote} selectedValue={selectedValue} />
-            <div className="category-selector"><CategorySelector selectedValue={selectedValue} onChangeSelect={handleChange} /></div>
             <div className="task-list-container">
               {
                 showArchived ? tasks.filter(task => task.archived === true).map((task) =>
