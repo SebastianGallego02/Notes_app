@@ -14,7 +14,9 @@ function TaskList() {
   const [currentPage, setCurrentPage] = useState(1)
   const [showArchived, setShowArchived] = useState(false)
   const [visible, setVisible] = useState(false);
- 
+  const [editingElement, setEditingElement] = useState();
+
+
   const {
     tasks,
     setTasks,
@@ -32,17 +34,30 @@ function TaskList() {
   const totalArchivedTasks =  tasks.filter(task => task.archived === true);
 
   const handleChange = (event) => {
+    console.log(event.target.value);
+    
     setSelectedValue(event.target.value);
   };
   const handleCloseModal = () => setVisible(false);
 
   const handleHideArchived = () => {
     setShowArchived(false);
+    setCurrentPage(1);
   }
   const handleShowArchived = () => {
     setShowArchived(true);
+    setCurrentPage(1);
+  }
+  const handleSetVisibleEdit = (id) => {
+    console.log(id);
+    
+    setEditingElement(id);
+    setVisible(true);
   }
 
+  const handleAddNote = (e)=>{
+    addTask(e, selectedValue)
+  }
   const lastIndex = currentPage * tasksPerPage;
   const firstIndex = lastIndex - tasksPerPage;
 
@@ -63,7 +78,7 @@ function TaskList() {
               <button className="btn-notes-archived" onClick={handleHideArchived}>My notes</button>
               <button className="btn-notes-archived" onClick={handleShowArchived}>My archived notes</button>
             </div>
-            <TaskForm onSubmit={addTask} selectedValue={selectedValue} />
+            <TaskForm onSubmit={handleAddNote} selectedValue={selectedValue} />
             <div className="category-selector"><CategorySelector selectedValue={selectedValue} onChangeSelect={handleChange} /></div>
             <div className="task-list-container">
               {
@@ -87,13 +102,17 @@ function TaskList() {
                       completed={task.completed}
                       completeTask={completeTask}
                       deleteTask={deleteTask}
-                      setVisible={setVisible}
+                      handleSetVisibleEdit={handleSetVisibleEdit}
                     />
                   ).slice(firstIndex, lastIndex)
               }
             </div>
-            <Modal visible={visible} onClose={handleCloseModal} />
-            <Pagination tasksPerPage={tasksPerPage} currentPage={currentPage} setCurrentPage={setCurrentPage} totalTasks={totalTasks} totalArchivedTasks={totalArchivedTasks}/>
+            <Modal visible={visible} onClose={handleCloseModal} editingElement={editingElement}/>
+            <Pagination 
+            tasksPerPage={tasksPerPage} currentPage={currentPage} 
+            setCurrentPage={setCurrentPage} totalTasks={totalTasks} 
+            totalArchivedTasks={totalArchivedTasks} showArchived={showArchived}
+            />
           </>
       }
     </>

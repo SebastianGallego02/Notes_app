@@ -4,7 +4,7 @@ import { AiOutlineDelete } from 'react-icons/ai';
 import { FaEdit } from "react-icons/fa";
 import { FaArchive } from "react-icons/fa";
 
-function Task({ id, description, completed, completeTask, archived, archiveTask, active, activeTask, deleteTask, editTask, setVisible }){
+function Task({ id, description, completed, completeTask, archived, archiveTask, active, activeTask, deleteTask, editTask, handleSetVisibleEdit }){
   return (
     <div className={completed ? 'task-container completed' : 'task-container'}>
       <div 
@@ -21,7 +21,7 @@ function Task({ id, description, completed, completeTask, archived, archiveTask,
      
         <div 
         className='task-container-icons'
-        onClick={() => setVisible(true)}>
+        onClick={() => handleSetVisibleEdit(id)}>
           <FaEdit className='task-icon'/>
         </div>
         <div 

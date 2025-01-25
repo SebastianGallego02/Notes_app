@@ -20,9 +20,8 @@ function App() {
           <Route path='login' element={<Login />}></Route>
           <Route path='register' element={<Register />}></Route>
           <Route element={<ProtectedRoute />}>
-            
             <Route path='/home' element={<Home />}></Route>
-              <Route path='categories' element={<Categories />}></Route>
+            <Route path='/categories' element={<Categories />}></Route>
             </Route>
 
             <Route path='*' element={<Home />}></Route>

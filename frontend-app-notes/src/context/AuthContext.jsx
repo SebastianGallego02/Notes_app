@@ -25,7 +25,6 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     localStorage.removeItem('token');
 
-    // Limpiar el temporizador de logout
     if (logoutTimer) {
       clearTimeout(logoutTimer);
       setLogoutTimer(null);
@@ -33,7 +32,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    // Limpiar el temporizador de logout si el componente se desmonta
     return () => {
       if (logoutTimer) {
         clearTimeout(logoutTimer);

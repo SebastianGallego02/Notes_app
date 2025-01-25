@@ -31,7 +31,7 @@ const Login = () => {
         setTimeout(() => { navigate('/') }, 2000);
       }
     } catch (err) {
-      setError('Usuario o contraseña incorrectos.');
+      setError('User or password invalid.');
     } finally {
       setLoading(false);
     }

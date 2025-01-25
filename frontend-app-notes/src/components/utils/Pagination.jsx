@@ -1,11 +1,19 @@
 import React from 'react'
 
-export const Pagination = ({ tasksPerPage, currentPage, setCurrentPage, totalTasks }) => {
+export const Pagination = ({ tasksPerPage, currentPage, setCurrentPage, totalTasks, totalArchivedTasks, showArchived }) => {
 
   const pageNumbers = []
-  for(let i = 1; i <= Math.ceil(totalTasks/tasksPerPage);i++){
-    pageNumbers.push(i)
+  
+  if(showArchived){
+    for(let i = 1; i <= Math.ceil(totalArchivedTasks/tasksPerPage);i++){
+      pageNumbers.push(i)
+    }
+  }else{
+    for(let i = 1; i <= Math.ceil(totalTasks/tasksPerPage);i++){
+      pageNumbers.push(i)
+    }
   }
+   
 
 
   const onPreviousPage = ()=>{
