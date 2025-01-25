@@ -49,4 +49,4 @@ There is no restriction about the technology to be used, provided that
 ## 5. Extra Functional and Non-Functional Requirements
 
 - Login If you provide a login screen, document the default userpassword in `README.md`.
-- Live deployed version If you deploy the app (e.g., via Heroku), add the URL of the live running version to `README.md`.
+- Live deployed version If you deploy the app (e.g., via Heroku), add the URL of the live running version `README.md`
