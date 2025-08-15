@@ -33,9 +33,9 @@ const handleNavigation = ()=>{
     <div className='category-section'>
       <select className="form-select is-primary" required onChange={onChangeSelect} value={selectedValue} >
       <option defaultValue={'random-stuff'}>Category</option>
-      {categories.map((category)=>(
+      {/*categories.map((category)=>(
         <option key={category.id} value={category.name}>{category.name}</option>
-      ))}
+      ))*/}
       </select>
       <button onClick={handleNavigation} className='btn-create'>Create new</button>
     </div>

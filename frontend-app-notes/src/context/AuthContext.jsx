@@ -13,10 +13,9 @@ export const AuthProvider = ({ children }) => {
     setToken(newToken);
     localStorage.setItem('token', newToken);
 
-    // Iniciar el temporizador de logout de 4 horas
     const timer = setTimeout(() => {
       logout();
-    }, 4 * 60 * 60 * 1000); // 4 horas en milisegundos
+    }, 4 * 60 * 60 * 1000); 
 
     setLogoutTimer(timer);
   };

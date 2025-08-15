@@ -15,7 +15,7 @@ export const TaskService = () => {
       const response = await fetch('/api/users');
       if (!response.ok) throw new Error('Error loading tasks');
       const data = await response.json();
-      setTasks(data);
+      //setTasks(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
@@ -37,7 +37,7 @@ export const TaskService = () => {
       const patchData = {
         archived: archived,
       };
-      const response = await fetch(`http://localhost:3000/api/v1/tasks/${id}`, {
+      const response = await fetch(`http://localhost:3000/tasks/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ export const TaskService = () => {
       const patchData = {
         completed: completed,
       };
-      const response = await fetch(`http://localhost:3000/api/v1/tasks/${id}`, {
+      const response = await fetch(`http://localhost:3000/tasks/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -91,14 +91,12 @@ export const TaskService = () => {
       try {
         console.log("valor seleccionado : " + selectedValue)
         const postData = {
-          description: task.description,
-          completed: false,
-          active: true,
-          archived: false,
-          category: selectedValue
+          title: task.description,
+          status: "pendiente",
+          priority: 3,
         };
 
-        const response = await fetch('http://localhost:3000/api/v1/tasks', {
+        const response = await fetch('http://localhost:3000/tasks', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -108,8 +106,7 @@ export const TaskService = () => {
 
         const jsonData = await response.json();
         //console.log(jsonData)
-        setTasks([jsonData, ...tasks]);
-        //setTasks(jsonData);
+        setTasks([jsonData.data, ...tasks]);
       } catch (e) {
         console.log(e)
       }
@@ -118,7 +115,7 @@ export const TaskService = () => {
 
   const deleteTask = async (id) => {
     try {
-      const response = await fetch(`http://localhost:3000/api/v1/tasks/${id}`, {
+      const response = await fetch(`http://localhost:3000/tasks/${id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -138,10 +135,10 @@ export const TaskService = () => {
  
   const fetchData = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/v1/tasks');
+      const response = await fetch('http://localhost:3000/tasks');
       const jsonData = await response.json();
-      console.log(jsonData)
-      setTasks(jsonData)
+      console.log(jsonData.data)
+      setTasks(jsonData.data)
     }
     catch (e) {
       console.log(e)

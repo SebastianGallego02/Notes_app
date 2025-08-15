@@ -4,7 +4,6 @@ const fetchData = async ( endpoint, method = 'GET', body = null) => {
       method,
       headers: {
         'Content-Type': 'application/json',
-        // Puedes agregar otras cabeceras según sea necesario
       },
       body: body ? JSON.stringify(body) : null,
     };

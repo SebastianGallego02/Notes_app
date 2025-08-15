@@ -12,7 +12,7 @@ function TaskList() {
   const [selectedValue, setSelectedValue] = useState('');
   const [tasksPerPage, settasksPerPage] = useState(3)
   const [currentPage, setCurrentPage] = useState(1)
-  const [showArchived, setShowArchived] = useState(false)
+  const [taskStatus, setStatus] = useState("pendiente")
   const [visible, setVisible] = useState(false);
   const [editingElement, setEditingElement] = useState();
 
@@ -41,11 +41,11 @@ function TaskList() {
   const handleCloseModal = () => setVisible(false);
 
   const handleHideArchived = () => {
-    setShowArchived(false);
+    setStatus("pendiente");
     setCurrentPage(1);
   }
   const handleShowArchived = () => {
-    setShowArchived(true);
+    setStatus("pendiente");
     setCurrentPage(1);
   }
   const handleSetVisibleEdit = (id) => {
@@ -71,8 +71,9 @@ function TaskList() {
         loading ? <div>Loading</div>
           :
           <>
+          
             {
-              showArchived ? <h1>My Archived Notes</h1> : <h1>My Notes</h1>
+              taskStatus ? <h1>My Archived Notes</h1> : <h1>My Notes</h1>
             }
             <div className="container-btns">
               <button className="btn-notes-archived" onClick={handleHideArchived}>My notes</button>
@@ -82,18 +83,18 @@ function TaskList() {
             <TaskForm onSubmit={handleAddNote} selectedValue={selectedValue} />
             <div className="task-list-container">
               {
-                showArchived ? tasks.filter(task => task.archived === true).map((task) =>
+                taskStatus === "pendiente" ? tasks.filter(task => task.status === "pendiente").map((task) =>
                   <Task
                     key={task.id}
                     id={task.id}
-                    description={task.description}
+                    title={task.title}
                     archiveTask={archiveTask}
                     completed={task.completed}
                     completeTask={completeTask}
                     deleteTask={deleteTask}
                   />
                 ).slice(firstIndex, lastIndex) :
-                  tasks.filter(tarea => tarea.archived === false).map((task) =>
+                  tasks.filter(tarea => tarea.status === "en_progreso").map((task) =>
                     <Task
                       key={task.id}
                       id={task.id}
@@ -111,7 +112,7 @@ function TaskList() {
             <Pagination 
             tasksPerPage={tasksPerPage} currentPage={currentPage} 
             setCurrentPage={setCurrentPage} totalTasks={totalTasks} 
-            totalArchivedTasks={totalArchivedTasks} showArchived={showArchived}
+            totalArchivedTasks={totalArchivedTasks} 
             />
           </>
       }

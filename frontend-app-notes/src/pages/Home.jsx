@@ -10,7 +10,10 @@ const Home = () => {
     setarchived(!archived)
   }
   return ( 
-  <div className="aplicacion">
+  <div className="aplication bg-black">
+    <div className=''>
+      <h1 className="title">My Tasks</h1>
+    </div>
     <div className='tareas-lista-principal'>
       <TaskList/>
     </div>
