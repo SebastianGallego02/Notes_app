@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import TaskList from '../components/TaskList.jsx';
-import HomePage from '../stylesheets/HomePage.css'
+import TaskList from '../components/TaskList/TaskList.jsx';
 
 const Home = () => {
 
@@ -10,13 +9,8 @@ const Home = () => {
     setarchived(!archived)
   }
   return ( 
-  <div className="aplication bg-black">
-    <div className=''>
-      <h1 className="title">My Tasks</h1>
-    </div>
-    <div className='tareas-lista-principal'>
+  <div className="aplication w-full bg-white p-5">
       <TaskList/>
-    </div>
   </div>
   );
 };

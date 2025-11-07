@@ -1,0 +1,19 @@
+# Render Configuration for NestJS Backend with MySQL (100% FREE)
+# This file should be in the root of backend-app-notes
+
+services:
+  - type: web
+    name: backend-app-notes
+    env: node
+    plan: free  # FREE TIER
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # DATABASE_URL will be set from PlanetScale
+      # JWT_SECRET will be set manually
+      # FRONTEND_URL will be set manually
+    healthCheckPath: /api/v1/health

@@ -1,6 +1,6 @@
 import './App.css';
 
-import { BrowserRouter, Route, Switch } from 'react-router-dom';
+import { BrowserRouter, Route } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import { Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';

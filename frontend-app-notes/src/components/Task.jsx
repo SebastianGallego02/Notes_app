@@ -6,9 +6,9 @@ import { FaArchive } from "react-icons/fa";
 
 function Task({ id, title, completed, completeTask, archived, archiveTask, active, activeTask, deleteTask, editTask, handleSetVisibleEdit }){
   return (
-    <div className={completed ? 'task-container completed' : 'task-container'}>
+    <div className={completed ? 'task-container bg-orange-400' : 'task-container bg-blue-500'}>
       <div 
-      className='task-description'
+      className=' text-white'
       onClick={()=> completeTask(id)}>
         {title}
       </div>
@@ -22,7 +22,7 @@ function Task({ id, title, completed, completeTask, archived, archiveTask, activ
         <div 
         className='task-container-icons'
         onClick={() => handleSetVisibleEdit(id)}>
-          <FaEdit className='task-icon'/>
+          <FaEdit className='task-icon '/>
         </div>
         <div 
         className='task-container-icons'

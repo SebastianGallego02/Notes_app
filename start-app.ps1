@@ -13,9 +13,12 @@ function Check-Dependencies {
 
 # Iniciar base de datos
 function Start-Database {
-    Write-Host "Iniciando base de datos..." -ForegroundColor Green
-    docker-compose up -d postgres
-    Start-Sleep -Seconds 10
+    Write-Host "Iniciando base de datos MySQL..." -ForegroundColor Green
+    Set-Location backend-app-notes
+    docker-compose up -d mysql
+    Start-Sleep -Seconds 15
+    Write-Host "Esperando a que MySQL esté listo..." -ForegroundColor Yellow
+    Set-Location ..
 }
 
 # Configurar Prisma
@@ -43,8 +46,12 @@ function Start-Frontend {
 
 # Detener servicios
 function Stop-Services {
+    Write-Host "`nDeteniendo servicios..." -ForegroundColor Yellow
+    Set-Location backend-app-notes
     docker-compose down
+    Set-Location ..
     Stop-Process -Name "node" -ErrorAction SilentlyContinue
+    Write-Host "Servicios detenidos" -ForegroundColor Green
 }
 
 # Función principal
@@ -55,10 +62,13 @@ function Main {
     Start-Backend
     Start-Frontend
 
-    Write-Host "Aplicación iniciada exitosamente" -ForegroundColor Green
-    Write-Host "Base de datos en Docker"
-    Write-Host "Backend en http://localhost:3000"
-    Write-Host "Frontend en http://localhost:3001"
+    Write-Host "`n========================================" -ForegroundColor Green
+    Write-Host "Aplicación iniciada exitosamente!" -ForegroundColor Green
+    Write-Host "========================================" -ForegroundColor Green
+    Write-Host "Base de datos MySQL en Docker (puerto 3310)" -ForegroundColor Cyan
+    Write-Host "Backend en http://localhost:3000" -ForegroundColor Cyan
+    Write-Host "Frontend en http://localhost:3001" -ForegroundColor Cyan
+    Write-Host "`nPresiona Ctrl+C para detener todos los servicios" -ForegroundColor Yellow
 }
 
 # Configurar manejo de interrupción

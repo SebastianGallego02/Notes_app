@@ -37,7 +37,7 @@ export const TaskService = () => {
       const patchData = {
         archived: archived,
       };
-      const response = await fetch(`http://localhost:3000/tasks/${id}`, {
+      const response = await fetch(`http://localhost:3000/api/v1/tasks/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -45,6 +45,7 @@ export const TaskService = () => {
         body: JSON.stringify(patchData),
       });
 
+      if (!response.ok) throw new Error('Error updating task');
       const jsonData = await response.json();
       console.log(jsonData)
       //setTasks(jsonData);
@@ -60,14 +61,14 @@ export const TaskService = () => {
       const updatedTasks = tasks.map(task => {
         if (task.id == id) {
           task.completed = !task.completed;
-          completed = task.completed
+          completed = task.completed;
         }
         return task;
       });
       const patchData = {
         completed: completed,
       };
-      const response = await fetch(`http://localhost:3000/tasks/${id}`, {
+      const response = await fetch(`http://localhost:3000/api/v1/tasks/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -75,6 +76,7 @@ export const TaskService = () => {
         body: JSON.stringify(patchData),
       });
 
+      if (!response.ok) throw new Error('Error updating task');
       const jsonData = await response.json();
       console.log(jsonData)
       //setTasks(jsonData);
@@ -84,19 +86,18 @@ export const TaskService = () => {
     }
   };
 
-  const addTask = async (task, selectedValue) => {
-    if (task.description.trim()) {
-      task.description = task.description.trim();
-
+  const addTask = async (task) => {
+    const description = task.title || task.description;
+    if (description && description.trim()) {
       try {
-        console.log("valor seleccionado : " + selectedValue)
         const postData = {
-          title: task.description,
-          status: "pendiente",
-          priority: 3,
+          description: description,
+          active: true,
+          completed: false,
+          archived: false,
         };
 
-        const response = await fetch('http://localhost:3000/tasks', {
+        const response = await fetch('http://localhost:3000/api/v1/tasks', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -104,24 +105,25 @@ export const TaskService = () => {
           body: JSON.stringify(postData),
         });
 
+        if (!response.ok) throw new Error('Error creating task');
         const jsonData = await response.json();
-        //console.log(jsonData)
-        setTasks([jsonData.data, ...tasks]);
+        setTasks([jsonData, ...tasks]);
       } catch (e) {
-        console.log(e)
+        console.error('Error creating task:', e);
       }
     }
   };
 
   const deleteTask = async (id) => {
     try {
-      const response = await fetch(`http://localhost:3000/tasks/${id}`, {
+      const response = await fetch(`http://localhost:3000/api/v1/tasks/${id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
         },
       });
 
+      if (!response.ok) throw new Error('Error deleting task');
       const jsonData = await response.json();
       console.log(jsonData)
 
@@ -134,14 +136,22 @@ export const TaskService = () => {
 
  
   const fetchData = async () => {
+    setLoading(true);
+    setError(null);
     try {
-      const response = await fetch('http://localhost:3000/tasks');
+      const response = await fetch('http://localhost:3000/api/v1/tasks');
+      if (!response.ok) throw new Error('Error loading tasks');
       const jsonData = await response.json();
-      console.log(jsonData.data)
-      setTasks(jsonData.data)
-    }
-    catch (e) {
-      console.log(e)
+      console.log('Tasks loaded:', jsonData);
+      // El backend devuelve un array directamente o en jsonData.data
+      const tasksData = Array.isArray(jsonData) ? jsonData : (jsonData.data || jsonData);
+      setTasks(tasksData || []);
+    } catch (e) {
+      console.error('Error fetching tasks:', e);
+      setError(e instanceof Error ? e.message : 'Unknown error');
+      setTasks([]);
+    } finally {
+      setLoading(false);
     }
   }
 
